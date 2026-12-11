@@ -1,0 +1,12 @@
+# Test Case 1 - Normal Allocation (default)
+Blocks: 100 500 200 300 600
+Processes: 212 417 112 426
+
+Expected (variable partition + splitting):
+- First Fit:  P1->B2, P2->B5, P3->B2-r, P4->FAILED (3/4)
+- Next Fit:   P1->B2, P2->B5, P3->B5-r, P4->FAILED (3/4)  (continues after last allocated)
+- Best Fit:   P1->B4, P2->B2, P3->B3,   P4->B5    (4/4)
+- Worst Fit:  P1->B5, P2->B2, P3->B5-r, P4->FAILED (3/4)
+
+Why Best Fit wins here:
+- It preserves B5 for P4 by fitting P1 into B4 and P2 into B2.

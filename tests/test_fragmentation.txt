@@ -1,0 +1,10 @@
+# Test Case 3 - External Fragmentation
+Blocks: 100 100 100 100
+Processes: 90 90 90 90 50
+
+Expected:
+- 4 processes allocated, 1 failed (P5=50)
+- Total free = 40 KB, but split into 4 holes of 10 KB
+- Largest free block = 10 KB
+- EFI = 1 - (10/40) = 0.75 (high external fragmentation)
+This demonstrates: enough total free memory, but not contiguous.

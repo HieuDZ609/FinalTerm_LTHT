@@ -1,0 +1,5 @@
+memsim
+*.o
+results/*.txt
+results/*.csv
+!results/.gitkeep

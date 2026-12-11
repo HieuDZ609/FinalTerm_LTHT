@@ -1,0 +1,10 @@
+# Test Case 2 - Insufficient Memory
+Blocks: 100 200 150
+Processes: 300 120 250 80
+
+Expected:
+- P1 (300) cannot fit any block -> FAILED
+- P2 (120) fits (e.g. B2)
+- P3 (250) likely FAILED after allocations
+- P4 (80) may fit depending on remaining holes
+Program must not crash; failed processes are counted.
